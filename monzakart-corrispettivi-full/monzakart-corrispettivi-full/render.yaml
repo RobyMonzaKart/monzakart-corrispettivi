@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: monzakart-corrispettivi
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn -w 2 -k gthread -t 120 -b 0.0.0.0:$PORT app:app
+    autoDeploy: true
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: MAIL_USERNAME
+        sync: false
+      - key: MAIL_PASSWORD
+        sync: false
+      - key: MAIL_FROM
+        value: "monzakart.srl@gmail.com"
+      - key: TZ
+        value: "Europe/Rome"
+      - key: BASE_URL
+        sync: false
+      - key: REPORT_SCHEDULE_CRON
+        value: "0 8 * * *"

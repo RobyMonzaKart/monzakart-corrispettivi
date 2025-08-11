@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<h4>Elenco corrispettivi</h4>
+<form class="row g-2 mb-3">
+  <div class="col-auto">
+    <input type="date" class="form-control" name="start" value="{{ start or '' }}">
+  </div>
+  <div class="col-auto">
+    <input type="date" class="form-control" name="end" value="{{ end or '' }}">
+  </div>
+  <div class="col-auto">
+    <button class="btn btn-outline-primary">Filtra</button>
+  </div>
+  <div class="col-auto ms-auto">
+    <a class="btn btn-success" href="{{ url_for('export_excel', start=start, end=end) }}">Export Excel</a>
+    <a class="btn btn-danger" href="{{ url_for('export_pdf', start=start, end=end) }}">Stampa PDF</a>
+  </div>
+</form>
+<div class="table-responsive">
+<table class="table table-sm table-bordered bg-white">
+  <thead><tr>
+    <th>Data</th><th>Cont Cassa</th><th>POS Cassa</th><th>Cont Apex</th><th>POS Apex</th><th>Cont Crea</th><th>POS Crea</th><th>Fattura</th><th>Note</th>
+  </tr></thead>
+  <tbody>
+    {% for r in recs %}
+    <tr>
+      <td>{{ r.data }}</td>
+      <td>{{ "%.2f"|format(r.contanti_cassa or 0) }}</td>
+      <td>{{ "%.2f"|format(r.pos_cassa or 0) }}</td>
+      <td>{{ "%.2f"|format(r.contanti_apex or 0) }}</td>
+      <td>{{ "%.2f"|format(r.pos_apex or 0) }}</td>
+      <td>{{ "%.2f"|format(r.contanti_crea or 0) }}</td>
+      <td>{{ "%.2f"|format(r.pos_crea or 0) }}</td>
+      <td>{{ "%.2f"|format(r.tot_fattura or 0) }}</td>
+      <td>{{ r.note }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

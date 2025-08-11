@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<h4>Gestione utenti</h4>
+<form class="row g-2 mb-3" method="post" action="{{ url_for('utenti_nuovo') }}">
+  <div class="col-md-3">
+    <input class="form-control" name="email" type="email" placeholder="email" required>
+  </div>
+  <div class="col-md-2">
+    <input class="form-control" name="name" type="text" placeholder="nome" required>
+  </div>
+  <div class="col-md-2">
+    <select class="form-select" name="role">
+      <option value="dipendente">dipendente</option>
+      <option value="socio">socio</option>
+      <option value="admin">admin</option>
+    </select>
+  </div>
+  <div class="col-md-3">
+    <input class="form-control" name="password" type="text" placeholder="password iniziale" required>
+  </div>
+  <div class="col-md-2">
+    <button class="btn btn-primary w-100">Aggiungi</button>
+  </div>
+</form>
+
+<div class="table-responsive">
+<table class="table table-sm table-bordered bg-white">
+  <thead><tr><th>Nome</th><th>Email</th><th>Ruolo</th><th>Attivo</th><th></th></tr></thead>
+  <tbody>
+    {% for u in users %}
+    <tr>
+      <td>{{ u.name }}</td>
+      <td>{{ u.email }}</td>
+      <td>{{ u.role }}</td>
+      <td>{{ '✔️' if u.is_active_user else '❌' }}</td>
+      <td><a class="btn btn-sm btn-outline-secondary" href="{{ url_for('utenti_toggle', uid=u.id) }}">Attiva/Disattiva</a></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

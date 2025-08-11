@@ -1,0 +1,23 @@
+<!doctype html>
+<html><body>
+  <h3>Report Corrispettivi</h3>
+  <p>Periodo: {{ start }} → {{ end }}</p>
+  <table border="1" cellspacing="0" cellpadding="6">
+    <tr>
+      <th>Data</th><th>Cont Cassa</th><th>POS Cassa</th><th>Cont Apex</th><th>POS Apex</th><th>Cont Crea</th><th>POS Crea</th><th>Fattura</th><th>Note</th>
+    </tr>
+    {% for r in recs %}
+    <tr>
+      <td>{{ r.data }}</td>
+      <td>{{ "%.2f"|format(r.contanti_cassa or 0) }}</td>
+      <td>{{ "%.2f"|format(r.pos_cassa or 0) }}</td>
+      <td>{{ "%.2f"|format(r.contanti_apex or 0) }}</td>
+      <td>{{ "%.2f"|format(r.pos_apex or 0) }}</td>
+      <td>{{ "%.2f"|format(r.contanti_crea or 0) }}</td>
+      <td>{{ "%.2f"|format(r.pos_crea or 0) }}</td>
+      <td>{{ "%.2f"|format(r.tot_fattura or 0) }}</td>
+      <td>{{ r.note }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</body></html>
